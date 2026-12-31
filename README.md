@@ -1,4 +1,4 @@
-# ZACK DNA Engine (`./engine/`) — Locked Three.js Production Modules
+# ZACK DNA Engine (`./`) — Locked Three.js Production Modules
 
 Compiled deterministically from Pass 1 (`ZACK_REVERSE_ENGINEERED_SPEC.md`) and Pass 2 (`MOTION_AND_PHYSICS_DNA.md`, `CAMERA_AND_MOTION_PRESETS.json`) for `MASTER_SKILL_v2.3_ANTIGRAVITY.md` 60fps capture pipelines.
 
@@ -8,7 +8,7 @@ Compiled deterministically from Pass 1 (`ZACK_REVERSE_ENGINEERED_SPEC.md`) and P
 
 ```js
 import * as THREE from 'three';
-import { createDnaScene } from './engine/index.js';
+import { createDnaScene } from './index.js';
 
 const dna = createDnaScene({
   THREE,
@@ -49,16 +49,16 @@ window.master.seek(frame / 60);
 
 | Module | Primary Exports | Locked Rules & Guards |
 | :--- | :--- | :--- |
-| **`./engine/index.js`** | `createDnaScene()`, `DNA_CONFIG` | Single entry point wiring camera, timeline, humans, and lighting from `dna_config.json`. |
-| **`./engine/cameraRig.js`** | `createCameraRig()`, `getHandheldOffset()`, `whipPan()`, `tensionPushIn()`, `impactRecoil()`, `spatialDive()`, `crossDissolve()`, `evalCubicBezier()` | Zero `Math.random()`, zero `OrbitControls` damping. Uses measured FFT harmonics (`0.45 Hz` X/Y, `0.53 Hz` Roll), cubic-bezier `[0.586, 0.300, 0.542, 0.917]` whips (`200–350ms`), 4–8 frame dissolves (`67–133ms`), and `maxStaticHoldSec <= 1.0s` guard. |
-| **`./engine/timelineSync.js`** | `createTimelineSync()`, `computeVisualCutTime()`, `computeUiPopTime()`, `computeVoCutTime()` | Pure 60fps clock (`window.master.seek(frame / 60)`, zero delta accumulation). Auto-schedules visual cuts at `t_audio - 0.025s` and UI pop-ins at `t_audio - 0.016s`. Enforces **max 2 simultaneous hero visual events**. |
-| **`./engine/humanController.js`** | `createHumanController()`, `buildRestingMicroLifePose()`, `assertClipDrivenLimbControl()`, `AntiChopstickError` | Calls `action.play()` once at setup; drives frames strictly via `mixer.setTime(t)` (blocks `mixer.update()`). Enforces `THREE.AnimationUtils.makeClipAdditive()` on all additive clips. Locks resting finger curls (`15°/25°/35°/45°`, thumb `18°`). Throws `AntiChopstickError` on procedural leg/arm rotation without a clip. |
-| **`./engine/lightingRig.js`** | `createLightingRig()`, `sanitizeGlslForLlvmPipe()`, `getPostProcessingSpec()`, `sphericalToCartesian()` | Locks Pass 2 key-to-fill ratios (`4.1:1` / `2.54:1` / `1.94:1`), overhead-rear rim (`155°` az / `60°` el), cool-teal `#0D1B24` backdrop, `1.32×` vignette lift (`1.15–1.50×`), `N8AO` defaults, `PCFSoftShadowMap` (`radius: 4.5`), and Mesa `llvmpipe` `NaN`-proof GLSL sanitizer (`pow(max(1e-4, ...))` + safe `normalize()`). |
-| **`./engine/dna_config.json`** | Unified Pass 1 + Pass 2 constants | Zero `TODO`, `NaN`, `null`, or placeholder values. |
+| **`./index.js`** | `createDnaScene()`, `DNA_CONFIG` | Single entry point wiring camera, timeline, humans, and lighting from `dna_config.json`. |
+| **`./cameraRig.js`** | `createCameraRig()`, `getHandheldOffset()`, `whipPan()`, `tensionPushIn()`, `impactRecoil()`, `spatialDive()`, `crossDissolve()`, `evalCubicBezier()` | Zero `Math.random()`, zero `OrbitControls` damping. Uses measured FFT harmonics (`0.45 Hz` X/Y, `0.53 Hz` Roll), cubic-bezier `[0.586, 0.300, 0.542, 0.917]` whips (`200–350ms`), 4–8 frame dissolves (`67–133ms`), and `maxStaticHoldSec <= 1.0s` guard. |
+| **`./timelineSync.js`** | `createTimelineSync()`, `computeVisualCutTime()`, `computeUiPopTime()`, `computeVoCutTime()` | Pure 60fps clock (`window.master.seek(frame / 60)`, zero delta accumulation). Auto-schedules visual cuts at `t_audio - 0.025s` and UI pop-ins at `t_audio - 0.016s`. Enforces **max 2 simultaneous hero visual events**. |
+| **`./humanController.js`** | `createHumanController()`, `buildRestingMicroLifePose()`, `assertClipDrivenLimbControl()`, `AntiChopstickError` | Calls `action.play()` once at setup; drives frames strictly via `mixer.setTime(t)` (blocks `mixer.update()`). Enforces `THREE.AnimationUtils.makeClipAdditive()` on all additive clips. Locks resting finger curls (`15°/25°/35°/45°`, thumb `18°`). Throws `AntiChopstickError` on procedural leg/arm rotation without a clip. |
+| **`./lightingRig.js`** | `createLightingRig()`, `sanitizeGlslForLlvmPipe()`, `getPostProcessingSpec()`, `sphericalToCartesian()` | Locks Pass 2 key-to-fill ratios (`4.1:1` / `2.54:1` / `1.94:1`), overhead-rear rim (`155°` az / `60°` el), cool-teal `#0D1B24` backdrop, `1.32×` vignette lift (`1.15–1.50×`), `N8AO` defaults, `PCFSoftShadowMap` (`radius: 4.5`), and Mesa `llvmpipe` `NaN`-proof GLSL sanitizer (`pow(max(1e-4, ...))` + safe `normalize()`). |
+| **`./dna_config.json`** | Unified Pass 1 + Pass 2 constants | Zero `TODO`, `NaN`, `null`, or placeholder values. |
 
 ---
 
-## Automated Verification Report (`node ./engine/verify_dna.mjs`)
+## Automated Verification Report (`node ./verify_dna.mjs`)
 
 ```text
 === ZACK DNA ENGINE — STAGE 3 VERIFICATION SUITE ===
