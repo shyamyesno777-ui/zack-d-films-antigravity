@@ -1,0 +1,18 @@
+{
+  "name": "@zack-dna/engine",
+  "version": "2.0.0",
+  "description": "Locked deterministic Three.js + GSAP 3D explainer engine compiled from Pass 1 & Pass 2 forensic DNA.",
+  "type": "module",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./cameraRig": "./cameraRig.js",
+    "./timelineSync": "./timelineSync.js",
+    "./humanController": "./humanController.js",
+    "./lightingRig": "./lightingRig.js",
+    "./config": "./dna_config.json"
+  },
+  "scripts": {
+    "verify": "node ./verify_dna.mjs"
+  }
+}

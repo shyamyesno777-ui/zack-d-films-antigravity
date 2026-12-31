@@ -1,0 +1,313 @@
+{
+  "schemaVersion": "2.0.0",
+  "engineName": "ZACK_DNA_ENGINE",
+  "targetSkill": "MASTER_SKILL_v2.3_ANTIGRAVITY.md",
+  "render": {
+    "fps": 60,
+    "aspectRatio": "9:16",
+    "width": 1080,
+    "height": 1920,
+    "deterministicSeekContract": "window.master.seek(frame / 60)",
+    "maxStaticHoldSec": 1.0,
+    "maxStaticHoldWithUiUpdatesSec": 4.0,
+    "uiUpdateCadenceDuringLockSec": 0.8,
+    "maxSimultaneousHeroEvents": 2
+  },
+  "pacing": {
+    "targetWpm": 166,
+    "wpmRange": [158, 175],
+    "targetWpsMean": 2.8,
+    "maxWpsBurst": 5,
+    "hookFirstMotionSec": 0.65,
+    "hookFirstCutSec": 2.5,
+    "hookFirstCutRangeSec": [2.2, 3.2],
+    "shotLengthSec": {
+      "montageMin": 0.55,
+      "median": 1.7,
+      "average": 1.9,
+      "maxContinuousDolly": 3.8
+    },
+    "voPauseMs": {
+      "clauseEndMin": 280,
+      "clauseEndMedian": 340,
+      "clauseEndMax": 420,
+      "climaxSilenceMin": 460,
+      "climaxSilenceIdeal": 560,
+      "climaxSilenceMax": 640,
+      "intervalBetweenPausesSec": 4.4
+    },
+    "closingTailAfterLastWordSec": 0.65
+  },
+  "sync": {
+    "cutToSfxLeadSec": -0.025,
+    "uiPopToSfxLeadSec": -0.016,
+    "cutToVoLeadSec": -0.027,
+    "recoilToImpactLeadSec": -0.016,
+    "targetSfxTransientsPerSec": 1.0
+  },
+  "camera": {
+    "fovDeg": {
+      "wideEstablishing": 32,
+      "mediumCharacterOts": 38,
+      "povTabletopHands": 40,
+      "macroPropCutaway": 34,
+      "extremeMicroCutaway": 28
+    },
+    "handheldFftDrift": {
+      "fundamentalHz": {
+        "yawX": 0.45,
+        "pitchY": 0.45,
+        "rollZ": 0.53
+      },
+      "fundamentalAmpDeg": {
+        "yawX": 0.329,
+        "pitchY": 0.209,
+        "rollZ": 0.306
+      },
+      "fundamentalAmpRad": {
+        "yawX": 0.005742,
+        "pitchY": 0.003648,
+        "rollZ": 0.005341
+      },
+      "positionDriftAmpMeters": {
+        "x": 0.008,
+        "y": 0.006
+      },
+      "secondaryHarmonicHz": {
+        "yawX": 1.15,
+        "pitchY": 1.35,
+        "rollZ": 1.42
+      },
+      "secondaryScale": 0.25,
+      "phaseOffsetsRad": {
+        "yawX": 1.1,
+        "pitchY": 2.3,
+        "rollZ": 0.7,
+        "pitchBase": 0.4,
+        "rollSecondary": 1.8
+      },
+      "profileMultipliers": {
+        "macroHold": 0.65,
+        "standard": 1.0,
+        "dramaticMedium": 1.35
+      }
+    },
+    "whipPan": {
+      "cubicBezier": [0.586, 0.3, 0.542, 0.917],
+      "durationSecMin": 0.2,
+      "durationSecDefault": 0.28,
+      "durationSecMax": 0.35,
+      "peakAngularVelocityDegPerSec": 129.1,
+      "shutterAngleDeg": {
+        "standard": 45,
+        "medium": 92,
+        "aggressive": 144
+      }
+    },
+    "tensionPushIn": {
+      "durationSecDefault": 1.8,
+      "ease": "power2.out"
+    },
+    "spatialDive": {
+      "inDurationSec": 0.45,
+      "outDurationSec": 0.55,
+      "crossfadeTailSec": 0.1
+    },
+    "crossDissolve": {
+      "durationSecMin": 0.067,
+      "durationSecDefault": 0.1,
+      "durationSecMax": 0.133,
+      "framesAt60fps": 6
+    },
+    "impactRecoil": {
+      "whipStop": {
+        "initialImpulseDeg": 4.36,
+        "initialImpulseRad": 0.0761,
+        "posAmpMeters": 0.025,
+        "freqHz": 18.0,
+        "decayRatePerSec": 35.3,
+        "settleSec": 0.067
+      },
+      "mechanicalClank": {
+        "initialImpulseDeg": 5.62,
+        "initialImpulseRad": 0.0981,
+        "posAmpMeters": 0.04,
+        "freqHz": 20.0,
+        "decayRatePerSec": 41.5,
+        "settleSec": 0.083
+      },
+      "heavyCrash": {
+        "initialImpulseDeg": 2.85,
+        "initialImpulseRad": 0.0497,
+        "posAmpMeters": 0.065,
+        "freqHz": 16.0,
+        "decayRatePerSec": 12.0,
+        "settleSec": 0.2
+      }
+    }
+  },
+  "biomechanics": {
+    "humanVsCutawayTarget": {
+      "maxHumanFaceTorsoPct": 25,
+      "minPropPovCutawayPct": 75,
+      "minOccupiedHandsPct": 90
+    },
+    "locomotion": {
+      "casualWalkStepsPerSec": 1.5,
+      "briskWalkStepsPerSec": 2.35,
+      "urgentSprintStepsPerSec": 4.29,
+      "hipBobPctHeight": {
+        "casual": 5.5,
+        "brisk": 7.5,
+        "sprint": 9.8
+      },
+      "pelvicRollDeg": {
+        "min": 5.2,
+        "ideal": 8.6,
+        "max": 15.0
+      },
+      "pelvicYawDeg": {
+        "min": 9.0,
+        "ideal": 16.0,
+        "max": 24.5
+      },
+      "chestCounterRotationRatio": -0.75,
+      "kneeFlexionDeg": {
+        "stanceMinFloor": 10.8,
+        "stanceMedian": 18.4,
+        "swingWalkPeak": 67.5,
+        "swingSprintPeak": 120.0
+      },
+      "armToOppLegPhaseLagDeg": 22.0,
+      "spineFollowThroughDelayMs": 66.7,
+      "ikFootLockHeightThresholdMeters": 0.03
+    },
+    "microLife": {
+      "breathingFreqHz": 0.32,
+      "chestBreathScaleAmp": 0.014,
+      "shoulderDriftAmpDeg": 4.5,
+      "headSwayAmpDeg": 1.8,
+      "restingFingerCurlDeg": {
+        "thumb": 18.0,
+        "index": 15.0,
+        "middle": 25.0,
+        "ring": 35.0,
+        "pinky": 45.0
+      }
+    },
+    "gestureTimingFrames60fps": {
+      "anticipation": 10,
+      "activeSnap": 9,
+      "overshootSettle": 10
+    },
+    "mixamoCrossfadeSec": {
+      "idleToWalk": 0.22,
+      "walkToIdle": 0.24,
+      "walkToRun": 0.18,
+      "locomotionToAction": 0.12,
+      "actionToRagdoll": 0.033
+    },
+    "forbiddenProceduralLimbBones": [
+      "LeftUpLeg",
+      "RightUpLeg",
+      "LeftLeg",
+      "RightLeg",
+      "LeftFoot",
+      "RightFoot",
+      "LeftArm",
+      "RightArm",
+      "LeftForeArm",
+      "RightForeArm",
+      "mixamorigLeftUpLeg",
+      "mixamorigRightUpLeg",
+      "mixamorigLeftLeg",
+      "mixamorigRightLeg",
+      "mixamorigLeftArm",
+      "mixamorigRightArm",
+      "mixamorigLeftForeArm",
+      "mixamorigRightForeArm"
+    ]
+  },
+  "physics": {
+    "gravity": [0.0, -13.2, 0.0],
+    "gravityMultiplier": 1.35,
+    "defaultRestitution": 0.08,
+    "heavyMetalRestitution": 0.03,
+    "defaultFriction": 0.82,
+    "linearDamping": 1.2,
+    "angularDamping": 2.8,
+    "maxHitStopFrames60fps": 3,
+    "slowMoEmphasisRatio": 0.65,
+    "slowMoRampFrames60fps": 6
+  },
+  "lighting": {
+    "toneMapping": "ACESFilmicToneMapping",
+    "exposure": 1.08,
+    "backdropColorHex": "#0D1B24",
+    "fogColorHex": "#0D1B24",
+    "fogNear": 12.0,
+    "fogFar": 42.0,
+    "centerVignetteLift": {
+      "min": 1.15,
+      "default": 1.32,
+      "max": 1.5
+    },
+    "shadow": {
+      "type": "PCFSoftShadowMap",
+      "mapSize": 2048,
+      "bias": -0.0004,
+      "normalBias": 0.025,
+      "penumbraRadius": 4.5
+    },
+    "rimLight": {
+      "azimuthDeg": 155.0,
+      "elevationDeg": 60.0,
+      "distance": 8.0,
+      "colorHex": "#CFE6FF",
+      "intensity": 1.4
+    },
+    "n8ao": {
+      "enabled": true,
+      "aoRadius": 0.45,
+      "distanceFalloff": 0.8,
+      "intensity": 1.85,
+      "qualityMode": "High",
+      "halfRes": false
+    },
+    "profiles": {
+      "workshop": {
+        "keyToFillRatio": 4.1,
+        "keyColorHex": "#FFF4E4",
+        "keyIntensity": 3.2,
+        "fillSkyColorHex": "#2A4B63",
+        "fillGroundColorHex": "#101820",
+        "fillIntensity": 0.78,
+        "shadowRadius": 4.0
+      },
+      "overcast": {
+        "keyToFillRatio": 2.54,
+        "keyColorHex": "#F4F8FF",
+        "keyIntensity": 2.5,
+        "fillSkyColorHex": "#234055",
+        "fillGroundColorHex": "#121922",
+        "fillIntensity": 0.98,
+        "shadowRadius": 6.5
+      },
+      "highKey": {
+        "keyToFillRatio": 1.94,
+        "keyColorHex": "#FFFFFF",
+        "keyIntensity": 2.2,
+        "fillSkyColorHex": "#3B627D",
+        "fillGroundColorHex": "#1B2430",
+        "fillIntensity": 1.13,
+        "shadowRadius": 4.8
+      }
+    },
+    "splitTone": {
+      "shadowsDeltaRgb255": [-0.4, -2.5, 2.0],
+      "highlightsDeltaRgb255": [-8.4, -0.7, 9.3],
+      "contrast": 1.08,
+      "saturation": 1.04
+    }
+  }
+}
